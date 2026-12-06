@@ -10,12 +10,12 @@ window.LUVIT = {
   pix: { chave: "+5583986615695", chaveTexto: "(83) 98661-5695", titular: "Anna Vitória", instituicao: "Mercado Pago" },
   precoPendente: "Valor a confirmar pelo WhatsApp",
   sabores: [
-    { id: "brigadeiro", nome: "Brigadeiro", foto: "img/sabor-brigadeiro.webp", arquivoOriginal: "TRUFA DE BRIGADEIRO.png", preco: 5, peso: "45g", descricao: "Recheio cremoso de chocolate, do jeitinho do brigadeiro de festa." },
+    { id: "brigadeiro", nome: "Brigadeiro", foto: "img/sabor-brigadeiro.webp", arquivoOriginal: "TRUFA DE BRIGADEIRO.png", preco: 5, peso: "45g", descricao: "Recheio cremoso de chocolate, do jeitinho do brigadeiro de festa, feito com chocolate 50%." },
     { id: "beijinho", nome: "Beijinho", foto: "img/sabor-beijinho.webp", arquivoOriginal: "TRUDA DE BEIJINHO.png", preco: 5, peso: "45g", descricao: "Creme de coco macio dentro da casquinha de chocolate." },
-    { id: "maracuja", nome: "Maracujá", foto: "img/sabor-maracuja.webp", arquivoOriginal: "TRUDA DE MARACUJÁ.png", preco: 5, peso: "45g", descricao: "Creme de maracujá com sementinhas, azedinho na medida." },
-    { id: "limao", nome: "Limão", foto: "img/sabor-limao.webp", arquivoOriginal: "TRUFA DE LIMÃO.png", preco: 5, peso: "45g", descricao: "Creme de limão com raspas, leve e refrescante." },
-    { id: "pistache", nome: "Pistache", foto: "img/sabor-pistache.webp", arquivoOriginal: "TRUFA DE PISTACHE.png (casca recolorida para marrom chocolate)", preco: 6, peso: "45g", descricao: "Recheio de pistache com pedacinhos, na casquinha de chocolate." },
-    { id: "morango-ninho", nome: "Geleia de Morango com Ninho", foto: "img/sabor-morango-ninho.webp", arquivoOriginal: "TRUFA GEIA DE MORANGO COM NINHO.png", preco: 5, peso: "45g", descricao: "Creme de leite Ninho com uma camada de geleia de morango." },
+    { id: "maracuja", nome: "Maracujá", foto: "img/sabor-maracuja.webp", arquivoOriginal: "TRUDA DE MARACUJÁ.png", preco: 5, peso: "45g", descricao: "Creme de maracujá com sementinhas, azedinho na medida. Feito com a fruta: 100% natural, com pedaços de maracujá.", natural: true },
+    { id: "limao", nome: "Limão", foto: "img/sabor-limao.webp", arquivoOriginal: "TRUFA DE LIMÃO.png", preco: 5, peso: "45g", descricao: "Creme de limão com raspas, leve e refrescante. Feito com a fruta: 100% natural, com pedaços de limão.", natural: true },
+    { id: "pistache", nome: "Pistache", foto: "img/sabor-pistache.webp", arquivoOriginal: "TRUFA DE PISTACHE.png (casca recolorida para marrom chocolate)", preco: 6, peso: "45g", descricao: "Recheio de pistache na casquinha de chocolate. Feito com a fruta: 100% natural, com pedaços de pistache.", natural: true },
+    { id: "morango-ninho", nome: "Geleia de Morango com Ninho", foto: "img/sabor-morango-ninho.webp", arquivoOriginal: "TRUFA GEIA DE MORANGO COM NINHO.png", preco: 5, peso: "45g", descricao: "Creme de leite Ninho com uma camada de geleia de morango. Feita com a fruta: 100% natural, com pedaços de morango.", natural: true },
     { id: "nutella-ninho", nome: "Nutella com Ninho", foto: "img/sabor-nutella-ninho.webp", arquivoOriginal: "TRUFA NUTELLA COM NINHO.png", preco: 5, peso: "45g", descricao: "Creme de leite Ninho coberto com Nutella." }
   ],
   embalagens: [

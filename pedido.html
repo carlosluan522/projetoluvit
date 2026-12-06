@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <meta name="theme-color" content="#fbf4e8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>Monte seu pedido · LUVIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
@@ -53,10 +57,10 @@
     </fieldset>
 
     <fieldset class="passo" id="p-entrega">
-      <legend><span class="num">4</span>Precisa de entrega?</legend>
-      <div class="simnao" role="radiogroup" aria-label="Precisa de entrega?">
-        <label><input type="radio" name="entrega" value="Sim"><span>Sim</span></label>
-        <label><input type="radio" name="entrega" value="Não" checked><span>Não</span></label>
+      <legend><span class="num">4</span>Opções de envio</legend>
+      <div class="simnao envio" role="radiogroup" aria-label="Opções de envio">
+        <label><input type="radio" name="entrega" value="Retirada via aplicativo" checked><span><b>Retirada via aplicativo</b><small>Você solicita o aplicativo de entregas</small></span></label>
+        <label><input type="radio" name="entrega" value="Enviado por nós"><span><b>Enviado por nós</b><small>Valor da entrega acrescentado ao pedido</small></span></label>
       </div>
       <div class="endereco" id="endereco"><div>
         <div class="campos">
@@ -74,7 +78,7 @@
     <section class="resumo" aria-labelledby="t-res">
       <h2 id="t-res"><span class="num">5</span> Revise seu pedido</h2>
       <dl id="resumo"></dl>
-      <p class="nota" id="nota">Valor da entrega a confirmar pelo WhatsApp.</p>
+      <p class="nota" id="nota">Se for enviado por nós, o valor da entrega é confirmado pelo WhatsApp e acrescentado ao pedido.</p>
       <a class="btn" id="enviar" data-icone-zap target="_blank" rel="noopener" role="button" tabindex="0">Enviar pedido pelo WhatsApp</a>
       <p class="aviso" id="aviso" role="alert"></p>
     </section>
@@ -96,7 +100,7 @@
 <div class="fita" aria-hidden="true" style="--fundo:var(--azul)"></div>
 <footer class="rodape"><div class="wrap" data-cascata>
   <img class="marca" src="img/logo-luvit.webp" alt="Luvit Doceria · Trufas que adoçam a vida!" width="1100" height="526" loading="lazy">
-  <dl><dt>Cidade</dt><dd>João Pessoa, PB</dd><dt>WhatsApp</dt><dd><a href="https://wa.me/5583986615695" target="_blank" rel="noopener">(83) 98661-5695</a></dd></dl>
+  <dl><dt>Cidade</dt><dd>João Pessoa, PB</dd><dt>WhatsApp</dt><dd><a href="https://wa.me/5583986615695" target="_blank" rel="noopener"><svg class="rede" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path class="ponto" d="M8.6 8.4c0 3.6 3.4 7 7 7l1.3-1.7-2.3-1.1-1 .9c-1.3-.5-2.5-1.7-3-3l.9-1-1.1-2.3z"/></svg>(83) 98661-5695</a></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/luvit.doceria" target="_blank" rel="noopener"><svg class="rede" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" class="ponto"/></svg>@luvit.doceria</a></dd></dl>
   <div class="copy">© Luvit Doceria · Trufas que adoçam a vida! · Imagens meramente ilustrativas.</div>
 </div></footer>
 

@@ -110,3 +110,7 @@ aside{position:sticky;top:84px;display:grid;gap:20px}
 .emb .trava{max-width:100%;white-space:normal}
 .item small{white-space:nowrap;max-width:100%}
 .item>div{min-width:0;overflow-wrap:anywhere}
+.item .natural{display:block;font-size:12px;font-weight:800;color:var(--ok);line-height:1.3}
+.simnao.envio span{flex-direction:column;gap:2px;padding:10px 12px;text-align:center;line-height:1.25}
+.simnao.envio b{font-weight:800}
+.simnao.envio small{font-weight:600;font-size:12.5px;opacity:.8}

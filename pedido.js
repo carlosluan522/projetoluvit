@@ -6,7 +6,7 @@
   $('#lista').innerHTML = L.sabores.map(s => `
     <li class="item" data-id="${esc(s.id)}">
       <img class="surge" src="${esc(s.foto)}" alt="" width="64" height="52" loading="lazy">
-      <div><b>${esc(s.nome)}</b>${s.peso ? `<span class="peso">${esc(s.peso)} · unidade</span>` : ''}<small>${esc(s.preco == null ? luvitPreco(null) : luvitPreco(s.preco))}</small></div>
+      <div><b>${esc(s.nome)}</b>${s.natural ? '<span class="natural">100% natural</span>' : ''}${s.peso ? `<span class="peso">${esc(s.peso)} · unidade</span>` : ''}<small>${esc(s.preco == null ? luvitPreco(null) : luvitPreco(s.preco))}</small></div>
       <div class="qtd">
         <button type="button" data-d="-1" aria-label="Diminuir ${esc(s.nome)}" disabled>−</button>
         <output aria-label="Quantidade de ${esc(s.nome)}">0</output>
@@ -43,7 +43,8 @@
     tel.value = f;
   });
 
-  const entrega = () => document.querySelector('input[name=entrega]:checked')?.value || 'Não';
+  const entrega = () => document.querySelector('input[name=entrega]:checked')?.value || 'Retirada via aplicativo';
+  const porNos = () => entrega() === 'Enviado por nós';
   const embalagem = () => { const r = document.querySelector('input[name=embalagem]:checked'); return r ? L.embalagens[+r.value] : null; };
   const total = () => Object.values(qtd).reduce((a, b) => a + b, 0);
   const pendente = () => L.sabores.some(s => qtd[s.id] > 0 && s.preco == null);
@@ -59,7 +60,7 @@
   const totalTexto = () => luvitPreco(totalGeral()) + (pendente() ? ' + sabores a confirmar' : '');
   const val = (id) => $('#' + id).value.trim();
   const endereco = () => {
-    if (entrega() !== 'Sim') return '';
+    if (!porNos()) return '';
     let t = [val('rua'), val('numero')].filter(Boolean).join(', ');
     if (val('bairro')) t += (t ? ' - ' : '') + val('bairro');
     if (val('comp')) t += ', ' + val('comp');
@@ -77,8 +78,8 @@
       '*EMBALAGEM*', embalagem()?.nome || '', sep,
       '*VALORES*', 'Valor das trufas: ' + valorTexto()];
     if (temExtra()) L1.push('Acréscimo da embalagem: ' + extraTexto());
-    L1.push('*Total: ' + totalTexto() + '*', sep, '*ENTREGA*', '*Precisa de entrega:* ' + entrega());
-    if (entrega() === 'Sim') L1.push('*Endereço:* ' + endereco());
+    L1.push('*Total: ' + totalTexto() + '*', sep, '*OPÇÃO DE ENVIO*', '*Envio:* ' + entrega());
+    if (porNos()) L1.push('*Endereço:* ' + endereco(), '*Valor da entrega:* a confirmar e acrescentar ao pedido');
     L1.push(sep, 'Aguardo a confirmação do valor e da disponibilidade.');
     return L1.join('\n');
   }
@@ -114,9 +115,9 @@
       ['Total', total() ? `<strong class="tot">${esc(totalTexto())}</strong>` : vazio('R$ 0,00')],
       ['Nome', val('nome') ? esc(val('nome')) : vazio('—')],
       ['Telefone', val('tel') ? esc(val('tel')) : vazio('—')],
-      ['Entrega', entrega()]
+      ['Envio', entrega()]
     ];
-    if (entrega() === 'Sim') linhas.push(['Endereço', endereco() ? esc(endereco()) : vazio('Preencha o endereço')]);
+    if (porNos()) linhas.push(['Endereço', endereco() ? esc(endereco()) : vazio('Preencha o endereço')], ['Valor da entrega', vazio('A confirmar pelo WhatsApp')]);
     $('#resumo').innerHTML = linhas.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
     const env = $('#enviar');
     if (valida(false, false)) env.href = luvitZap(mensagem()); else env.removeAttribute('href');
@@ -133,7 +134,7 @@
     marca($('#nome').closest('.campo'), val('nome').length < 2);
     const dig = val('tel').replace(/\D/g, '');
     marca($('#tel').closest('.campo'), dig.length < 10 || dig.length > 11);
-    document.querySelectorAll('[data-entrega]').forEach(i => marca(i.closest('.campo'), entrega() === 'Sim' && !i.value.trim()));
+    document.querySelectorAll('[data-entrega]').forEach(i => marca(i.closest('.campo'), porNos() && !i.value.trim()));
     if (!mostrar) return erros.length === 0;
     const av = $('#aviso');
     av.textContent = erros.length ? 'Falta pouco! Confira os campos destacados.' : '';
@@ -148,7 +149,7 @@
 
   document.addEventListener('change', (e) => {
     if (e.target.name === 'entrega') {
-      const sim = entrega() === 'Sim';
+      const sim = porNos();
       $('#endereco').classList.toggle('aberto', sim);
       document.querySelectorAll('[data-entrega]').forEach(i => i.required = sim);
       document.querySelectorAll('#endereco input').forEach(i => i.tabIndex = sim ? 0 : -1);
