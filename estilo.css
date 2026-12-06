@@ -3,7 +3,7 @@
    PICTURE: as fotos reais das trufas cortadas, grandes, sobre um disco azul-claro
    COLOUR+TYPE: creme de fundo, marrom-chocolate para texto e botões, azul-claro para campos e destaques; Young Serif + Nunito
    LAYOUT: faixas largas alternando creme e azul; seletores com foto grande + chips; pedido em coluna com resumo fixo ao lado */
-:root{color-scheme:light;--creme:#fbf4e8;--creme2:#f3e7d3;--choco:#4a2a1c;--choco2:#6b3f2a;--azul:#bfe3f2;--azul2:#8fcbe6;--azul3:#e4f3fa;--ink:#3a2217;--mut:#7a5c4c;--ok:#2f7a4f;--err:#b3261e;--r:22px;--sh:0 18px 40px -22px rgba(74,42,28,.45)}
+:root{color-scheme:only light;--creme:#fbf4e8;--creme2:#f3e7d3;--choco:#4a2a1c;--choco2:#6b3f2a;--azul:#bfe3f2;--azul2:#8fcbe6;--azul3:#e4f3fa;--ink:#3a2217;--mut:#7a5c4c;--ok:#2f7a4f;--err:#b3261e;--r:22px;--sh:0 18px 40px -22px rgba(74,42,28,.45)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--creme);color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
