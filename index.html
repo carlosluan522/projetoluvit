@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUVIT · Trufas artesanais</title>
+<meta name="description" content="Trufas artesanais feitas sob encomenda em João Pessoa, PB.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="index.html"><img src="img/logo-luvit-marca.webp" alt="Luvit Doceria" width="600" height="195"></a>
+  <nav aria-label="Principal">
+    <a class="link" href="#historia">Nossa história</a><a class="link" href="#sabores">Sabores</a><a class="link" href="#embalagens">Embalagens</a>
+    <a class="btn" href="pedido.html" data-pagina>Comprar</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div data-cascata data-passo="160" data-inicio="250">
+      <h1 id="t-hero" class="logo-hero"><img src="img/logo-luvit.webp" alt="Luvit Doceria · Trufas que adoçam a vida!" width="1100" height="526" fetchpriority="high"></h1>
+      <p class="frase">Trufas artesanais feitas sob encomenda em João Pessoa,&nbsp;PB</p>
+      <div class="acoes">
+        <a class="btn" href="pedido.html" data-pagina>Comprar</a>
+        <a class="btn claro" href="#sabores">Ver sabores</a>
+      </div>
+    </div>
+    <div class="foto surge" style="--d:100ms">
+      <div class="giro" id="giro" aria-live="off"></div>
+      <span class="giro-nome" id="giro-nome" aria-hidden="true"></span>
+      <span class="ilustra">Imagem meramente ilustrativa</span>
+    </div>
+  </div>
+</section>
+<div class="fita" aria-hidden="true" style="--fundo:var(--creme)"></div>
+
+<section class="band historia" id="historia" aria-labelledby="t-hist">
+  <div class="wrap">
+    <div class="selo surge" aria-hidden="true"><img src="img/logo-luvit.webp" alt="" width="1100" height="526" loading="lazy"><span>feito à mão em João Pessoa</span></div>
+    <div data-cascata data-inicio="150">
+      <h2 id="t-hist">Nossa história</h2>
+      <p>A Luvit nasceu de uma história de amor e da realização de um sonho: o nosso casamento. O que começou como um sonho a dois se transformou em um propósito de levar carinho, sabor e encanto a momentos especiais.</p>
+      <p>O nome une Luan e Vitória, duas histórias que se encontraram e decidiram construir algo juntos. Hoje, colocamos um pouquinho desse amor em cada trufa e doce, porque acreditamos que os momentos mais especiais também merecem ser adoçados.</p>
+      <p class="assina">Luvit: um sonho de amor que ganhou&nbsp;sabor.&nbsp;🤍</p>
+      <a class="btn claro" href="pedido.html" data-pagina>Montar minha caixa</a>
+    </div>
+  </div>
+</section>
+
+<div class="fita" aria-hidden="true" style="--fundo:var(--azul3)"></div>
+<section class="band azul" id="sabores" aria-labelledby="t-sab">
+  <div class="wrap seletor" data-seletor="sabores" data-cascata=".info > :not(.chips), .chip" data-passo="90">
+    <div class="palco surge"><img alt="" width="900" height="600"><span class="ilustra">Imagem meramente ilustrativa</span></div>
+    <div class="info">
+      <h2 id="t-sab">Sabores</h2>
+      <div class="rotulo">Sabor selecionado</div>
+      <p class="nome" aria-live="polite"></p>
+      <p class="desc"></p>
+      <fieldset class="chips"><legend>Escolha um sabor</legend></fieldset>
+    </div>
+  </div>
+</section>
+
+<div class="fita" aria-hidden="true" style="--fundo:var(--creme)"></div>
+<section class="band creme" id="embalagens" aria-labelledby="t-emb">
+  <div class="wrap seletor" data-seletor="embalagens" data-cascata=".info > :not(.chips), .chip" data-passo="90">
+    <div class="info">
+      <h2 id="t-emb">Embalagens</h2>
+      <div class="rotulo">Embalagem selecionada</div>
+      <p class="nome" aria-live="polite"></p>
+      <p class="desc"></p>
+      <fieldset class="chips"><legend>Escolha uma embalagem</legend></fieldset>
+    </div>
+    <div class="palco surge"><img alt="" width="900" height="400"><span class="ilustra">Imagem meramente ilustrativa</span></div>
+  </div>
+</section>
+
+<div class="fita" aria-hidden="true" style="--fundo:var(--choco);--traco:var(--creme)"></div>
+<section class="band pers" id="personalizadas" aria-labelledby="t-pers">
+  <div class="wrap">
+    <div class="pilha-wrap surge">
+      <div class="pilha" id="pilha" role="group" aria-label="Exemplos de trufas personalizadas">
+        <figure class="carta"><img src="img/personalizada-1.webp" alt="Trufas de chocolate com fios de chocolate azul" width="800" height="800" loading="lazy"></figure>
+        <figure class="carta"><img src="img/personalizada-2.webp" alt="Trufas com cobertura lilás brilhante" width="800" height="800" loading="lazy"></figure>
+        <figure class="carta"><img src="img/personalizada-3.webp" alt="Trufa de chocolate decorada com uma rosa vermelha" width="800" height="800" loading="lazy"></figure>
+      </div>
+      <div class="pontos" id="pontos"></div>
+      <span class="ilustra">Imagens meramente ilustrativas</span>
+    </div>
+    <div data-cascata data-inicio="150">
+      <h2 id="t-pers">Encomendas personalizadas</h2>
+      <ul class="vantagens">
+        <li>Trufas de 25g para festas</li>
+        <li>Modelos personalizados</li>
+        <li>Feche seu pedido diretamente no WhatsApp</li>
+      </ul>
+      <a class="btn zap" data-icone-zap id="zap-pers" target="_blank" rel="noopener">Consultar pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="fita" aria-hidden="true" style="--fundo:var(--azul)"></div>
+<footer class="rodape">
+  <div class="wrap" data-cascata>
+    <img class="marca" src="img/logo-luvit.webp" alt="Luvit Doceria · Trufas que adoçam a vida!" width="1100" height="526" loading="lazy">
+    <dl>
+      <dt>Cidade</dt><dd>João Pessoa, PB</dd>
+      <dt>WhatsApp</dt><dd><a id="zap-rodape" target="_blank" rel="noopener">(83) 98661-5695</a></dd>
+    </dl>
+    <a class="btn" href="pedido.html" data-pagina>Fazer encomenda</a>
+    <div class="copy">© Luvit Doceria · Trufas que adoçam a vida! · Imagens meramente ilustrativas.</div>
+  </div>
+</footer>
+
+<script src="catalogo.js"></script>
+<script src="comum.js"></script>
+<script>
+{
+  const L = window.LUVIT;
+  document.getElementById('zap-pers').href = luvitZap('Olá, LUVIT! Gostaria de fazer uma encomenda personalizada de trufas de 25g para festa.');
+  document.getElementById('zap-rodape').href = luvitZap('Olá, LUVIT!');
+  function seletor(raiz, itens, tipo) {
+    const img = raiz.querySelector('.palco img'), nome = raiz.querySelector('.nome'), desc = raiz.querySelector('.desc');
+    const textoDesc = (it) => it.descricao || ('Capacidade: ' + it.capacidade);
+    raiz.querySelector('.chips').insertAdjacentHTML('beforeend', itens.map((it, i) =>
+      `<label class="chip"><input type="radio" name="${tipo}" value="${i}"${i ? '' : ' checked'}><span><img src="${luvitEsc(it.foto)}" alt="" width="34" height="34">${luvitEsc(it.nome)}</span></label>`).join(''));
+    const mostra = (it) => { img.src = it.foto; img.alt = it.nome; nome.textContent = it.nome; desc.textContent = textoDesc(it); };
+    mostra(itens[0]);
+    raiz.addEventListener('change', (e) => {
+      const it = itens[+e.target.value];
+      luvitTroca(img, [[nome, it.nome], [desc, textoDesc(it)]], {foto: it.foto, alt: it.nome});
+    });
+  }
+  // Abertura: a foto alterna sozinha entre todos os sabores
+  {
+    const giro = document.getElementById('giro'), rot = document.getElementById('giro-nome');
+    giro.innerHTML = L.sabores.map((s, i) => `<img src="${luvitEsc(s.foto)}" alt="Trufa LUVIT de ${luvitEsc(s.nome)} cortada ao meio" width="900" height="600"${i ? ' loading="eager"' : ' class="ativa" fetchpriority="high"'}>`).join('');
+    const imgs = [...giro.children]; let at = 0;
+    rot.textContent = L.sabores[0].nome;
+    const passa = () => {
+      if (document.hidden) return;
+      imgs[at].classList.remove('ativa'); imgs[at].classList.add('saiu');
+      const velho = imgs[at]; setTimeout(() => velho.classList.remove('saiu'), 600);
+      at = (at + 1) % imgs.length;
+      imgs[at].classList.add('ativa');
+      rot.classList.add('troca');
+      setTimeout(() => { rot.textContent = L.sabores[at].nome; rot.classList.remove('troca'); }, 200);
+    };
+    let timer = setInterval(passa, 1800);
+    const pausa = matchMedia('(prefers-reduced-motion: reduce)');
+    if (pausa.matches) { clearInterval(timer); timer = setInterval(passa, 5000); }
+  }
+  // Encomendas personalizadas: pilha de fotos que gira sozinha
+  {
+    const cartas = [...document.querySelectorAll('#pilha .carta')], pontos = document.getElementById('pontos');
+    pontos.innerHTML = cartas.map((_, i) => `<button type="button" aria-label="Ver foto ${i + 1}"></button>`).join('');
+    const bts = [...pontos.children]; let frente = 0, pausa = false;
+    const arruma = () => cartas.forEach((c, i) => { const pos = (i - frente + cartas.length) % cartas.length; c.dataset.pos = pos; bts[i].classList.toggle('on', pos === 0); });
+    const vai = (n) => {
+      const sai = cartas[frente]; sai.classList.add('sai'); setTimeout(() => sai.classList.remove('sai'), 650);
+      frente = (n + cartas.length) % cartas.length; arruma();
+    };
+    arruma();
+    bts.forEach((b, i) => b.addEventListener('click', () => i !== frente && vai(i)));
+    document.getElementById('pilha').addEventListener('click', () => vai(frente + 1));
+    const pilha = document.getElementById('pilha');
+    pilha.addEventListener('mouseenter', () => pausa = true); pilha.addEventListener('mouseleave', () => pausa = false);
+    const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setInterval(() => { if (!pausa && !document.hidden) vai(frente + 1); }, lento ? 6000 : 2600);
+  }
+  seletor(document.querySelector('[data-seletor=sabores]'), L.sabores, 'sabor');
+  seletor(document.querySelector('[data-seletor=embalagens]'), L.embalagens, 'embalagem');
+  luvitRevela();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte seu pedido · LUVIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="pedido.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="index.html" data-pagina><img src="img/logo-luvit-marca.webp" alt="Luvit Doceria" width="600" height="195"></a>
+  <nav aria-label="Principal"><a class="link" href="index.html#sabores" data-pagina>Sabores</a><a class="btn claro" href="index.html" data-pagina>Voltar ao início</a></nav>
+</div></header>
+
+<section class="cab"><div class="wrap" data-cascata data-passo="130">
+  <a class="voltar" href="index.html" data-pagina>← Início</a>
+  <h1>Monte seu pedido</h1>
+  <p>Escolha sabores, quantidades e embalagem. No final, o pedido vai pronto para o WhatsApp da LUVIT.</p>
+</div></section>
+
+<div class="fita" aria-hidden="true" style="--fundo:var(--creme)"></div>
+<main class="wrap">
+<form class="grade" id="form" novalidate>
+  <div data-cascata data-passo="110" data-inicio="200">
+    <fieldset class="passo" id="p-sabores">
+      <legend><span class="num">1</span>Sabores e quantidades</legend>
+      <p class="ajuda">Toque em + para adicionar. Você pode misturar vários sabores na mesma caixa. Imagens meramente ilustrativas.</p>
+      <ul class="lista" id="lista"></ul>
+      <p class="limite" id="limite" aria-live="polite"></p>
+      <div class="total" aria-live="polite"><span>Total de trufas</span><span><output id="total">0</output> <small id="valor"></small></span></div>
+      <p class="erro-msg">Adicione pelo menos uma trufa.</p>
+    </fieldset>
+
+    <fieldset class="passo" id="p-emb">
+      <legend><span class="num">2</span>Embalagem</legend>
+      <p class="ajuda">A Embalagem Presente acrescenta R$ 0,35 em cada trufa e a Caixinha acrescenta R$ 2,50 e só pode ser escolhida com exatamente 4 trufas. As demais não têm custo adicional. Imagens meramente ilustrativas.</p>
+      <div class="embs" id="embs"></div>
+      <p class="erro-msg">Escolha uma embalagem.</p>
+    </fieldset>
+
+    <fieldset class="passo">
+      <legend><span class="num">3</span>Seus dados</legend>
+      <div class="campos">
+        <div class="campo cheio"><label for="nome">Nome <i>*</i></label><input id="nome" name="nome" autocomplete="name" required><p class="erro-msg">Informe seu nome.</p></div>
+        <div class="campo cheio"><label for="tel">Telefone com DDD <i>*</i></label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(83) 99999-9999" required><p class="erro-msg">Informe um telefone com DDD, por exemplo (83) 99999-9999.</p></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="passo" id="p-entrega">
+      <legend><span class="num">4</span>Precisa de entrega?</legend>
+      <div class="simnao" role="radiogroup" aria-label="Precisa de entrega?">
+        <label><input type="radio" name="entrega" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="entrega" value="Não" checked><span>Não</span></label>
+      </div>
+      <div class="endereco" id="endereco"><div>
+        <div class="campos">
+          <div class="campo cheio"><label for="rua">Rua <i>*</i></label><input id="rua" autocomplete="address-line1" data-entrega><p class="erro-msg">Informe a rua.</p></div>
+          <div class="campo"><label for="numero">Número <i>*</i></label><input id="numero" inputmode="numeric" data-entrega><p class="erro-msg">Informe o número.</p></div>
+          <div class="campo"><label for="bairro">Bairro <i>*</i></label><input id="bairro" data-entrega><p class="erro-msg">Informe o bairro.</p></div>
+          <div class="campo"><label for="comp">Complemento <i>*</i></label><input id="comp" autocomplete="address-line2" placeholder="Ex.: Apto 302, casa B" data-entrega><p class="erro-msg">Informe o complemento.</p></div>
+          <div class="campo"><label for="ref">Ponto de referência <i>*</i></label><input id="ref" placeholder="Ex.: perto da praça" data-entrega><p class="erro-msg">Informe um ponto de referência.</p></div>
+        </div>
+      </div></div>
+    </fieldset>
+  </div>
+
+  <aside data-cascata data-passo="150" data-inicio="350">
+    <section class="resumo" aria-labelledby="t-res">
+      <h2 id="t-res"><span class="num">5</span> Revise seu pedido</h2>
+      <dl id="resumo"></dl>
+      <p class="nota" id="nota">Valor da entrega a confirmar pelo WhatsApp.</p>
+      <a class="btn" id="enviar" data-icone-zap target="_blank" rel="noopener" role="button" tabindex="0">Enviar pedido pelo WhatsApp</a>
+      <p class="aviso" id="aviso" role="alert"></p>
+    </section>
+    <section class="pix" aria-labelledby="t-pix">
+      <h2 id="t-pix">Pagamento via Pix</h2>
+      <dl>
+        <div><dt>Chave Pix (telefone)</dt><dd id="pix-chave"></dd></div>
+        <div><dt>Titular</dt><dd id="pix-tit"></dd></div>
+        <div><dt>Instituição</dt><dd id="pix-inst"></dd></div>
+      </dl>
+      <button type="button" class="btn" id="copiar">Copiar chave Pix</button>
+      <span class="confirma" id="copiado" aria-live="polite"></span>
+      <p class="orienta">Aguarde a confirmação do valor e da disponibilidade pelo WhatsApp antes de pagar.</p>
+    </section>
+  </aside>
+</form>
+</main>
+
+<div class="fita" aria-hidden="true" style="--fundo:var(--azul)"></div>
+<footer class="rodape"><div class="wrap" data-cascata>
+  <img class="marca" src="img/logo-luvit.webp" alt="Luvit Doceria · Trufas que adoçam a vida!" width="1100" height="526" loading="lazy">
+  <dl><dt>Cidade</dt><dd>João Pessoa, PB</dd><dt>WhatsApp</dt><dd><a href="https://wa.me/5583986615695" target="_blank" rel="noopener">(83) 98661-5695</a></dd></dl>
+  <div class="copy">© Luvit Doceria · Trufas que adoçam a vida! · Imagens meramente ilustrativas.</div>
+</div></footer>
+
+<script src="catalogo.js"></script>
+<script src="comum.js"></script>
+<script src="pedido.js"></script>
+</body>
+</html>
